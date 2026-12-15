@@ -13,6 +13,8 @@ Our content is for self-exploration only. It is not a clinical assessment and no
 
 - [Human Space Library 首頁](https://itshumanspace.com/Library/): 測驗、動畫、文章、贊助、投稿、合作與常見問題
 - [About Us 認識我們](https://itshumanspace.com/Library/about.html): 品牌故事、理念、探索主題與創作方式
+- [Our Story 深入認識我們](https://itshumanspace.com/Library/story.html): 兩個創辦人從二十到三十歲向內探索、打造 Human Space 的故事，以及「大人的童書」的由來
+- [Share Your Story 故事收集所](https://itshumanspace.com/Library/share.html): 投稿怎麼運作、隱私與撤回，以及投稿表單
 
 ## 互動測驗 Quizzes
 
