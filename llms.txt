@@ -16,6 +16,34 @@ Our content is for self-exploration only. It is not a clinical assessment and no
 - [Our Story 深入認識我們](https://itshumanspace.com/Library/story.html): 兩個創辦人從二十到三十歲向內探索、打造 Human Space 的故事，以及「大人的童書」的由來
 - [Share Your Story 故事收集所](https://itshumanspace.com/Library/share.html): 投稿怎麼運作、隱私與撤回，以及投稿表單
 
+## 文章 Articles
+
+- [文章專區 All articles](https://itshumanspace.com/Library/articles/): 寫給大人的心理學文章，分自我、家庭、職場、社交、關係，每篇附參考文獻
+- [36 個問題，讓兩個人慢慢靠近](https://itshumanspace.com/Library/articles/36-questions-closeness.html): 親密感需要一次次真誠的交流，慢慢搭起來。
+- [美好人生，原來長在餐桌旁](https://itshumanspace.com/Library/articles/good-life-relationships.html): 哈佛八十多年的追蹤研究告訴我們，影響幸福的，常常是身邊的人。
+- [想很多，真的是在做準備嗎？](https://itshumanspace.com/Library/articles/overthinking-rumination.html): 反覆想，有時只是在原地重播。分辨能掌握和不能掌握的事，是一門練習。
+- [抽屜裡那張褪色門票](https://itshumanspace.com/Library/articles/nostalgia-keepsakes.html): 那些捨不得丟的小東西，可能正悄悄替我們保存被愛過的證據。
+- [長大後最難的事：成為自己最大的支持者](https://itshumanspace.com/Library/articles/be-your-own-supporter.html): 終於知道為什麼小時候卡通裡的能量，總是「愛與勇氣與希望」了。
+- [藏在日常裡的心理健康：世界心理地圖](https://itshumanspace.com/Library/articles/world-psychology-map-everyday-habits.html): 瑞典的 Fika、南非的 Ubuntu、泰國的 Mai Pen Rai，都是生活裡的小小心理練習。
+- [今天有人和你聊聊天嗎？](https://itshumanspace.com/Library/articles/conversation-belonging.html): 我們記得喝水、運動、睡飽，卻很少把聊天排進今天。
+- [放假了，腦袋還在上班](https://itshumanspace.com/Library/articles/psychological-detachment-rest.html): 身體停下來了，心也需要一點距離，才算真的休息。
+- [我的常識，是我走過的路](https://itshumanspace.com/Library/articles/false-consensus-effect.html): 我們習慣用自己的經驗理解世界，也常以為別人和自己想的一樣。
+- [那個「本來以為」：失望的心理學](https://itshumanspace.com/Library/articles/psychology-of-disappointment.html): 失望很少只有一種感受。看懂期待，也就比較知道下一步。
+
+### English
+
+- [All articles (English)](https://itshumanspace.com/Library/articles/en/): Psychology articles for grown-ups on self, family, work, social life and relationships, each with research sources
+- [36 Questions That Bring Two People Closer](https://itshumanspace.com/Library/articles/en/36-questions-closeness.html): Closeness is built one genuine conversation at a time.
+- [A Good Life Grows Around the Dinner Table](https://itshumanspace.com/Library/articles/en/good-life-relationships.html): More than 80 years of Harvard research point to the people around us.
+- [Is Overthinking Really Preparation?](https://itshumanspace.com/Library/articles/en/overthinking-rumination.html): Replaying isn't the same as preparing. Sorting what's in your hands takes practice.
+- [The Faded Ticket in the Drawer](https://itshumanspace.com/Library/articles/en/nostalgia-keepsakes.html): The little things we keep may be quietly holding proof that we were loved.
+- [The Hardest Part of Adulthood? Learning to Be on Your Own Side](https://itshumanspace.com/Library/articles/en/be-your-own-supporter.html): Turns out the cartoons knew something about love, courage and hope.
+- [Mental Health in Everyday Life: A World Psychology Map](https://itshumanspace.com/Library/articles/en/world-psychology-map-everyday-habits.html): Fika, Ubuntu and Mai Pen Rai: everyday habits that care for the mind.
+- [Who Did You Talk to Today?](https://itshumanspace.com/Library/articles/en/conversation-belonging.html): We remember water, movement and sleep. Conversation rarely makes the list.
+- [Off the Clock, but the Mind Is Still at Work](https://itshumanspace.com/Library/articles/en/psychological-detachment-rest.html): Your body has stopped. Real rest begins when your mind steps away too.
+- [My Common Sense Is Just the Road I've Walked](https://itshumanspace.com/Library/articles/en/false-consensus-effect.html): We read the world through our own experience, and often assume others do too.
+- [That "I Thought It Would…" Feeling: The Psychology of Disappointment](https://itshumanspace.com/Library/articles/en/psychology-of-disappointment.html): Disappointment is rarely just one feeling. Understanding the hope behind it helps.
+
 ## 互動測驗 Quizzes
 
 - [親密依附關係測驗](https://itshumanspace.com/attachment-quiz/): 16 題，約 3–5 分鐘；以依附「焦慮」與「逃避」兩個維度，探索你在親密關係中怎麼靠近對方，結果接近安全型、焦慮型、逃避型或恐懼型
