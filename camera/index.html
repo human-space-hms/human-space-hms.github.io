@@ -6,6 +6,8 @@
 <meta name="claude:search" content="A New Year instant-photo camera in English. The start page is a white-bordered instant print where you write your name and a message in marker pen. Tiny hand-drawn crayon monsters stand on your head and shoulders. Take or choose a photo, watch it develop, or record a video, then drag, resize and turn the monsters and your message, and save the print for an Instagram story. Also: face filter, polaroid photo booth, AR filter.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Nanum+Pen+Script&display=swap">
+<!-- GA4: the analytics.js that all Human Space pages share; tally() below sends the camera's own events -->
+<script src="/Library/analytics.js" defer></script>
 <style>
 :root{color-scheme:light;--red:#d6221b;--ink:#1d1f26;--paper:#fcfbf8;--table:#d8d5cc}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -189,6 +191,15 @@ html[lang|=zh] #intro #open{font-size:24px;gap:8px}html[lang|=zh] #intro #open s
 .logo,#cam .logo,#cam #tray .logo,#intro .logo,#out .logo{box-sizing:content-box;padding:8px 18px}
 #intro .logo{margin:-4px auto 8px}#out .logo{margin:0 auto 3px}#cam>.home .logo{bottom:8px}#cam #tray .logo{margin:-4px auto -4px}
 .home{display:contents}
+/* top of the camera: close, switch and flip share one row, and the hint sits under the tallest of them */
+#top{position:absolute;left:40px;right:38px;top:56px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#row{align-self:stretch;display:flex;justify-content:space-between;align-items:flex-start}
+#top button{pointer-events:auto}
+#top .round{position:relative;top:auto;left:auto;right:auto;flex:none}#top #x{margin-right:12px}
+#slot{flex:1 1 0;min-height:48px;padding-top:2px;display:flex;justify-content:center}
+#slot .pill{position:static;transform:none;flex:none}#slot .pill button{white-space:nowrap;padding:0 11px}#slot #ink button{padding:0 6px;gap:5px}
+#top #hint{position:static;transform:none;max-width:242px}
+#cam.wait #top #hint{position:absolute;left:50%;top:166px;transform:translateX(-50%);max-width:180px}
 </style>
 </head>
 <body>
@@ -223,12 +234,18 @@ html[lang|=zh] #intro #open{font-size:24px;gap:8px}html[lang|=zh] #intro #open s
         <button id="grip" type="button" aria-label="Turn and resize. Drag, or use the arrow keys"><svg viewBox="0 0 24 24"><path d="M5 11V5h6M19 13v6h-6M5 5l14 14"/></svg></button>
       </div>
       <div id="blink"></div>
-      <div id="mode" class="pill" role="group" aria-label="Photo or video"><button type="button" data-v="0" aria-pressed="true">Photo</button><button type="button" data-v="1" aria-pressed="false">Video</button></div>
-      <div id="retry" class="pill" hidden><button type="button">Try again</button></div>
-      <div id="ink" class="pill" role="group" aria-label="Writing colour" hidden></div>
-      <div id="hint" role="status"></div>
-      <button id="x" class="round" type="button" aria-label="Back to start"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-      <button id="flip" class="round" type="button" title="Switch between the front and back camera"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9M3 4v5h5M4 13a8 8 0 0 0 14 5l3-3M21 20v-5h-5"/></svg><span id="flipt">Flip</span></button>
+      <div id="top">
+        <div id="row">
+          <button id="x" class="round" type="button" aria-label="Back to start"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <div id="slot">
+            <div id="mode" class="pill" role="group" aria-label="Photo or video"><button type="button" data-v="0" aria-pressed="true">Photo</button><button type="button" data-v="1" aria-pressed="false">Video</button></div>
+            <div id="retry" class="pill" hidden><button type="button">Try again</button></div>
+            <div id="ink" class="pill" role="group" aria-label="Writing colour" hidden></div>
+          </div>
+          <button id="flip" class="round" type="button" title="Switch between the front and back camera"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9M3 4v5h5M4 13a8 8 0 0 0 14 5l3-3M21 20v-5h-5"/></svg><span id="flipt">Flip</span></button>
+        </div>
+        <div id="hint" role="status"></div>
+      </div>
     </div>
   </div>
   <div id="bar">
@@ -269,10 +286,22 @@ html[lang|=zh] #intro #open{font-size:24px;gap:8px}html[lang|=zh] #intro #open s
 <script>
 {
 const $=i=>document.getElementById(i), W=1080, H=1920, TAU=Math.PI*2;
+/* ---------- counting: how often, never what. No photo, name or message goes into an event ----------
+   Events wait until gtag is there; when it is blocked they are dropped and the camera carries on.
+   ?hs_debug=1 lists what was sent at the bottom of the page. */
+const hits=[],DBG=/[?&]hs_debug=1/.test(location.search);let hitT=0,hitN=0;
+function dbg(t){if(!DBG)return;let b=$('hs-debug');if(!b){b=document.createElement('pre');b.id='hs-debug';b.style.cssText='position:fixed;left:0;bottom:0;z-index:99;margin:0;padding:8px;background:#fff;color:#000;font:11px/1.4 monospace;max-width:100vw;white-space:pre-wrap;pointer-events:none';document.body.append(b)}b.textContent+=t+'\n'}
+function flushHits(){
+  if(typeof window.gtag!=='function'){if(++hitN>40){clearInterval(hitT);hitT=0;hits.length=0}return}
+  clearInterval(hitT);hitT=0;while(hits.length){const[n,p]=hits.shift();window.gtag('event',n,p);dbg('event '+n+' '+JSON.stringify(p))}
+}
+function tally(name,params){try{hits.push([name,{...params,page_lang:lang}]);flushHits();if(hits.length&&!hitT)hitT=setInterval(flushHits,300)}catch(e){}}
+if(DBG)try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(/\/g\/collect/.test(e.name))dbg('request to GA4: '+(new URL(e.name).searchParams.get('en')||'batch'))}).observe({type:'resource',buffered:true})}catch(e){}
 const YEAR='2027', PEN='"Nanum Pen Script",Huninn,"Kaiti TC",cursive';
 /* ---------- two languages; the page always opens in English ---------- */
 const ZH={"New photo": "再拍一張", "Album": "相簿", "Share": "分享", "Link": "連結", "Link copied!": "連結已複製！", "What would you like to share?": "想分享什麼？", "Your name": "你的名字", "tap to write your name": "寫下你的名字", "Something you want to say": "想說的話", "tap to write a message": "寫下你想說的話", "Start": "開始", "or use a photo": "或選一張照片", "Language": "語言", "Photo": "拍照", "Video": "錄影", "Photo or video": "拍照或錄影", "Try again": "再試一次", "Writing colour": "字的顏色", "Black": "黑色", "White": "白色", "Back to start": "回首頁", "Switch between the front and back camera": "切換前後鏡頭", "Flip": "翻轉", "Retake": "重拍", "Sticker": "貼圖", "Write": "寫字", "Done": "完成", "OK": "好", "Take a photo. Hold for a video": "拍照，長按錄影", "Take a photo": "拍照", "Start or stop the video": "開始或停止錄影", "Remove": "移除", "Turn and resize. Drag, or use the arrow keys": "旋轉和縮放，拖曳或用方向鍵", "Happy New Year, with three tiny crayon characters on the letters": "新年快樂，字上站著三個小怪獸", "Instant photo with stickers. Drag a sticker or your message to move it.": "有貼圖的拍立得，拖曳貼圖或文字可以移動", "Save": "儲存", "IG Story": "IG 限動", "Copy link": "複製連結", "Copied!": "已複製！", "More": "更多", "Join us": "加入我們", "Support us": "贊助", "Go back": "返回", "Join Human Space Club": "加入 Human Space Club", "Handled by Substack. Free, unsubscribe anytime.": "訂閱由 Substack 處理，免費，隨時可以取消", "Close": "關閉", "Your message": "想說的話", "something you want to say": "寫上想說的話", "Add": "加上去", "Tap Start once more.": "請再按一次「開始」", "The camera stopped. Tap Start to try again.": "相機停止了，請按「開始」再試一次", "Another app is using the camera. Close it and try again.": "其他 App 正在使用相機，請關閉後再試", "That photo could not be opened. Try a JPG or PNG.": "這張照片打不開，請換 JPG 或 PNG", "Live camera is blocked here. Tap the red button for a selfie": "這裡不能用即時相機，請按紅色按鈕自拍", "Tap the red button to choose a photo": "請按紅色按鈕選一張照片", "Starting the camera…": "相機啟動中…", "Drag them where you want": "把他們拖到你想要的位置", "Developing…": "顯影中…", "Drag or pinch anything": "拖曳或用兩指縮放", "Waking up the monsters…": "正在叫醒小怪獸…", "Looking for your face…": "正在找你的臉…", "Look into the camera": "請看鏡頭", "Open your mouth": "張開嘴巴", "Your video is ready!": "影片完成了！", "Your photo is ready!": "照片完成了！", "Press and hold the picture, then choose Save to Photos.": "長按圖片，選「加入照片」", "Press and hold the video, then choose Save to Photos.": "長按影片，選「儲存到照片」", "Choose Save Image to keep it in Photos.": "選「儲存影像」，就會存進相簿", "Choose Save Video to keep it in Photos.": "選「儲存影片」，就會存進相簿", "Saved! Now post it to your story.": "存好了！可以發限動了", "That did not save.": "沒有存成功。", "Sharing did not open. Try Save instead.": "分享打不開，請改按「儲存」", "Choose Instagram, then Story.": "選 Instagram，再選限時動態", "Save it first, then add it to your Story in Instagram.": "請先儲存，再到 Instagram 加進限時動態", "Take a New Year photo with the little monsters!": "和小怪獸拍一張新年拍立得！", "Your photo with the monsters": "你和小怪獸的照片", "Little Monsters New Year camera": "小怪獸照相館"};
-const EN=Object.fromEntries(Object.entries(ZH).map(([a,b])=>[b,a]));let lang='en';
+const EN=Object.fromEntries(Object.entries(ZH).map(([a,b])=>[b,a]).reverse()); // reversed: where two share a Chinese label, the first one wins
+let lang='en';
 const tr=x=>lang==='zh'?ZH[x]||x:x;
 function speak(l){
   lang=l;const root=document.documentElement;root.lang=l==='zh'?'zh-Hant':'en';document.title=tr('Little Monsters New Year camera');
@@ -794,6 +823,7 @@ function finish(blob,ext){
   const el=document.createElement(result.vid?'video':'img');
   if(result.vid){el.loop=el.muted=el.playsInline=true;el.autoplay=true}else el.alt=tr('Your photo with the monsters');
   el.src=result.url;$('pic').replaceChildren(el);actions();show('out');
+  tally(result.vid?'camera_video':'camera_photo',{source:mode==='live'?'live':'picked'});
 }
 const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
 const press=()=>tr(`Press and hold the ${result.vid?'video':'picture'}, then choose Save to Photos.`);
@@ -803,15 +833,15 @@ function actions(){
   $('save').hidden=hosted&&!saver&&!(coarse&&!result.vid);$('what').hidden=true;
   $('sendpic').textContent=lang==='zh'?(result.vid?'影片':'照片'):result.vid?'Video':'Photo';$('how').textContent=$('save').hidden?press():'';
 }
-const sheet=async()=>{try{await navigator.share({files:[result.file]});return true}catch(e){return e.name==='AbortError'}};
+const sheet=async what=>{try{await navigator.share({files:[result.file]});if(what)tally('camera_share',{what});return true}catch(e){return e.name==='AbortError'}};
 // The phone's own share sheet does the rest. Picture and link go separately: sent together, some apps drop the picture.
 const ask=on=>{$('what').hidden=!on;$('share').setAttribute('aria-expanded',on)};
 $('share').onclick=()=>{$('how').textContent='';canSheet?ask($('what').hidden):sendLink()};
-$('sendpic').onclick=async()=>{ask(false);if(!await sheet())$('how').textContent=tr('Sharing did not open. Try Save instead.')};
+$('sendpic').onclick=async()=>{ask(false);if(!await sheet(result.vid?'video':'photo'))$('how').textContent=tr('Sharing did not open. Try Save instead.')};
 $('sendlink').onclick=()=>{ask(false);sendLink()};
 async function sendLink(){
-  if(coarse&&!hosted&&navigator.share)try{await navigator.share({text:tr('Take a New Year photo with the little monsters!'),url:LINK});return}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(LINK);$('how').textContent=tr('Link copied!');setTimeout(()=>{$('how').textContent=''},2200)}
+  if(coarse&&!hosted&&navigator.share)try{await navigator.share({text:tr('Take a New Year photo with the little monsters!'),url:LINK});tally('camera_share',{what:'link'});return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(LINK);tally('camera_share',{what:'link'});$('how').textContent=tr('Link copied!');setTimeout(()=>{$('how').textContent=''},2200)}
   catch(e){$('how').textContent=LINK;$('how').style.cssText='pointer-events:auto;-webkit-user-select:text;user-select:text;overflow-wrap:anywhere'}
 }
 $('save').onclick=async()=>{
